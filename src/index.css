@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bouazzi Maghribi";
+  src:
+    url("/fonts/BouazziMaghribi-Regular.woff2") format("woff2"),
+    url("/fonts/BouazziMaghribi-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFGQPC Warsh";
+  src: url("/fonts/warsh.10.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-maghribi: "Bouazzi Maghribi", "Amiri", Georgia, serif;
+  --font-display: "IBM Plex Sans Arabic", "Amiri", system-ui, sans-serif;
+  --font-prose: "Amiri Quran", "Amiri", Georgia, serif;
+  --font-quran: "Amiri Quran", "Amiri", Georgia, serif;
+  --font-warsh: "KFGQPC Warsh", "Amiri Quran", "Amiri", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    color: #141a10;
+    background-color: #faf8f5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    html {
+      font-size: 18.5px;
+    }
+  }
+
+  html.a11y-text-lg {
+    font-size: 19.5px;
+  }
+
+  html.a11y-text-xl {
+    font-size: 22px;
+  }
+
+  html.a11y-high-contrast,
+  html.a11y-high-contrast body {
+    background-color: #ffffff;
+    color: #0d110a;
+  }
+
+  html.a11y-high-contrast p,
+  html.a11y-high-contrast li,
+  html.a11y-high-contrast span,
+  html.a11y-high-contrast h1,
+  html.a11y-high-contrast h2,
+  html.a11y-high-contrast h3,
+  html.a11y-high-contrast h4 {
+    letter-spacing: 0.01em;
+  }
+
+  html.a11y-high-contrast .text-\[\#4B5544\],
+  html.a11y-high-contrast .text-\[\#3E4739\],
+  html.a11y-high-contrast .text-\[\#333D2D\],
+  html.a11y-high-contrast .text-\[\#22291E\] {
+    color: #0d110a !important;
+  }
+
+  html.a11y-high-contrast .text-\[\#8A6826\] {
+    color: #5c4009 !important;
+  }
+
+  html.a11y-high-contrast .bg-\[\#FAF8F5\],
+  html.a11y-high-contrast .bg-\[\#F2EFE7\],
+  html.a11y-high-contrast .bg-\[\#EFEAE0\] {
+    background-color: #ffffff !important;
+  }
+
+  html.a11y-high-contrast article,
+  html.a11y-high-contrast figure {
+    border-color: #1f261b !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .font-prose,
+  .font-quran {
+    font-family: var(--font-quran);
+    font-feature-settings: "liga" 1, "calt" 1, "ccmp" 1, "mark" 1, "mkmk" 1;
+    font-variant-ligatures: common-ligatures contextual;
+    word-spacing: 0.14em;
+  }
+}
+
+@layer utilities {
+  .font-maghribi {
+    font-family: var(--font-maghribi);
+    font-weight: 400;
+    font-synthesis: none;
+    font-feature-settings: "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1, "kern" 1, "mark" 1, "mkmk" 1;
+    font-variant-ligatures: common-ligatures contextual;
+    letter-spacing: 0;
+    word-spacing: 0.12em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes raa-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes raa-seal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes raa-hand-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-6deg);
+  }
+  40% {
+    transform: translateX(7px) rotate(6deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(4deg);
+  }
+}
+
+@keyframes raa-sheen-sweep {
+  0% {
+    transform: translateX(130%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+}
+
+.animate-raa-enter {
+  animation: raa-card-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-raa-seal {
+  animation: raa-seal-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-raa-shake {
+  animation: raa-hand-shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Arabic news ticker moves left-to-right so the right-side beginning of each sentence enters first */
+@keyframes ticker-scroll-arabic {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-arabic-ticker {
+  animation: ticker-scroll-arabic 46s linear infinite;
+  will-change: transform;
+}
+
+.ticker-container:hover .animate-arabic-ticker,
+.animate-arabic-ticker.ticker-paused {
+  animation-play-state: paused;
+}
+
+.luxe-gold-btn {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #f8e4a8 0%, #d8ad4d 45%, #a87b1f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 235, 0.78),
+    inset 0 -2px 0 rgba(108, 72, 10, 0.45),
+    0 12px 28px -10px rgba(202, 152, 52, 0.55);
+}
+
+.luxe-gold-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 224, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(260%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.luxe-gold-btn:not(:disabled):hover::after {
+  animation: raa-sheen-sweep 760ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxe-sapphire-btn {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #215773 0%, #14394d 52%, #0b2230 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(164, 214, 236, 0.35),
+    inset 0 -2px 0 rgba(4, 15, 22, 0.65),
+    0 12px 28px -10px rgba(10, 32, 46, 0.65);
+}
+
+.luxe-sapphire-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(218, 190, 118, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(260%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.luxe-sapphire-btn:not(:disabled):hover::after {
+  animation: raa-sheen-sweep 760ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

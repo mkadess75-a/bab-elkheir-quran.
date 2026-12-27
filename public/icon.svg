@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="شعار منصة باب الخير لتعليم القرآن الكريم">
+  <rect width="512" height="512" rx="96" fill="#FAF8F5"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#C5A059" stroke-width="10"/>
+  <path d="M128 160c48-20 96-14 128 16 32-30 80-36 128-16v196c-48-18-96-14-128 16-32-30-80-34-128-16V160z" fill="#3D4836"/>
+  <path d="M256 176v196" stroke="#FAF8F5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M168 208h56M168 248h56M168 288h44M288 208h56M288 248h56M300 288h44" stroke="#C5A059" stroke-width="10" stroke-linecap="round"/>
+</svg>
